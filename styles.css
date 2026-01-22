@@ -1,0 +1,81 @@
+@layer base, demo;
+@import url(https://fonts.bunny.net/css?family=abel:400);
+
+@layer demo {
+	.carousel {
+		--items: 6;
+		--carousel-duration: 40s;
+		@media (width > 600px) {
+			--carousel-duration: 30s;
+		}
+		--carousel-width: min(80vw, 1600px);
+		--carousel-item-width: 280px;
+		--carousel-item-height: 450px;
+		--carousel-item-gap: 2rem;
+
+		position: relative;
+		width: var(--carousel-width);
+		height: var(--carousel-item-height);
+		overflow: clip;
+	}
+
+	.carousel > article {
+		position: absolute;
+		top: 0;
+		left: calc(100% + var(--carousel-item-gap));
+		width: var(--carousel-item-width);
+		height: var(--carousel-item-height);
+		display: grid;
+		grid-template-rows: 200px auto 1fr auto;
+		border-radius: 10px;
+		background: white;
+		animation: marquee 30s linear infinite;
+	}
+
+	.carousel img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 10px 10px 0 0;
+	}
+
+	@keyframes marquee {
+		100% {
+			transform: translateX(-2000px);
+		}
+	}
+}
+
+@layer base {
+	body {
+		margin: 0;
+		padding: 2rem;
+		font-family: "Abel", sans-serif;
+		display: grid;
+		gap: 2rem;
+	}
+}
+
+/* ====== ADDED STYLES ====== */
+.top-bar {
+	width: 100%;
+	max-width: 1600px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.site-title {
+	font-size: 2.7rem;
+	margin: 0;
+}
+
+.date-time {
+	text-align: right;
+	font-size: 1.1rem;
+}
+
+h2 {
+	margin-left: 1rem;
+	font-size: 1.6rem;
+}
